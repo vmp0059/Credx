@@ -2,6 +2,8 @@ package com.credx.jobmatching.student.controller;
 
 import com.credx.jobmatching.common.response.ApiResponse;
 import com.credx.jobmatching.resume.dto.ResumeResponse;
+import com.credx.jobmatching.resume.dto.ResumeSkillsResponse;
+import com.credx.jobmatching.resume.service.ResumeSkillService;
 import com.credx.jobmatching.skill.dto.SkillRequest;
 import com.credx.jobmatching.skill.dto.SkillResponse;
 import com.credx.jobmatching.student.dto.CgpaUpdateRequest;
@@ -45,11 +47,20 @@ import java.util.UUID;
 public class StudentController {
 
     private final StudentService studentService;
+    private final ResumeSkillService resumeSkillService;
 
     @GetMapping("/me")
     public ResponseEntity<ApiResponse<StudentResponse>> getProfile(Authentication authentication) {
         StudentResponse response = studentService.getProfile(authentication.getName());
         return ResponseEntity.ok(success("Student profile fetched successfully", response));
+    }
+
+    @PostMapping(value = "/me/resume/skills", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<ApiResponse<ResumeSkillsResponse>> extractResumeSkills(
+            @RequestPart("file") MultipartFile file
+    ) {
+        ResumeSkillsResponse response = resumeSkillService.extractSkills(file);
+        return ResponseEntity.ok(success("Résumé skills extracted successfully", response));
     }
 
     @PutMapping("/me/profile")

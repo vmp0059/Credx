@@ -1,5 +1,6 @@
 package com.credx.jobmatching.job.repository;
 
+import com.credx.jobmatching.common.enums.JobStatus;
 import com.credx.jobmatching.job.entity.Job;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -8,6 +9,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface JobRepository extends JpaRepository<Job, UUID> {
+
+    List<Job> findByStatusOrderByPostedAtDesc(JobStatus status);
 
     List<Job> findByEmployerIdOrderByPostedAtDesc(UUID employerId);
 
