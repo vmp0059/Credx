@@ -188,3 +188,7 @@ Credx/
 - **Constraint as a feature.** "No direct API call" is met by building the intelligence — token‑level skill detection, a taxonomy‑style weighted model, local PDF parsing — rather than delegating it. Nothing about a score depends on a third party's uptime, rate limit, or privacy policy.
 - **Explainability over magic.** A single opaque percentage is easy; four labeled sub‑scores a student can inspect is more useful and more honest.
 - **Privacy by construction.** Résumés, GPA, and work‑authorization details never leave the app's own infrastructure to be scored.
+
+
+## Demo Link
+- https://drive.google.com/file/d/1iW71YnkwwHq34ZTkagAHj_9qOKahrLQl/view?usp=drivesdk
