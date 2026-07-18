@@ -1,1 +1,203 @@
-/* You can add global styles to this file, and also import other style files */
+/* ============================================================
+   CredX — Vercel / Geist design system
+   Single near-black ink on a near-white canvas; hairline cards;
+   one mesh-gradient flourish reserved for the hero and the gauge.
+   ============================================================ */
+
+:root {
+  /* ink & surface */
+  --ink: #171717;
+  --body: #4d4d4d;
+  --mute: #8f8f8f;
+  --faint: #a1a1a1;
+  --hairline: #ebebeb;
+  --hairline-soft: #f2f2f2;
+  --canvas: #fafafa;
+  --elevated: #ffffff;
+  --on-primary: #ffffff;
+
+  /* accent + semantic (used sparingly) */
+  --link: #0070f3;
+  --link-deep: #0761d1;
+  --link-soft: #d3e5ff;
+  --error: #ee0000;
+  --error-deep: #c50000;
+  --error-soft: #fde8e8;
+  --warning: #f5a623;
+  --warning-soft: #ffefcf;
+  --warning-deep: #ab570a;
+  --success: #0070f3;
+
+  /* gradient stops (Vercel develop/preview/ship) */
+  --g-develop-start: #007cf0;
+  --g-develop-end: #00dfd8;
+  --g-preview-start: #7928ca;
+  --g-preview-end: #ff0080;
+  --g-ship-start: #ff4d4d;
+  --g-ship-end: #f9cb28;
+
+  /* radius */
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 100px;
+  --r-full: 9999px;
+
+  /* type */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-1: 0 1px 1px rgba(0, 0, 0, 0.04);
+  --shadow-2: 0 2px 2px rgba(0, 0, 0, 0.04), 0 8px 16px -4px rgba(0, 0, 0, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--body);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  color: var(--ink);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+h1 { font-size: 32px; line-height: 40px; letter-spacing: -0.04em; }
+h2 { font-size: 20px; line-height: 28px; letter-spacing: -0.02em; }
+h3 { font-size: 16px; line-height: 22px; }
+p { margin: 0; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---- eyebrow (Geist Mono spec-sheet label) ---- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+/* ---- layout helpers ---- */
+.container { max-width: 1120px; margin-inline: auto; padding-inline: 24px; }
+.stack { display: flex; flex-direction: column; }
+.row { display: flex; align-items: center; }
+.spacer { flex: 1; }
+.muted { color: var(--mute); }
+.mono { font-family: var(--font-mono); }
+.nowrap { white-space: nowrap; }
+
+/* ---- buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+  white-space: nowrap;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--ink); color: var(--on-primary); }
+.btn-primary:hover:not(:disabled) { background: #000; }
+.btn-secondary { background: var(--elevated); color: var(--ink); border-color: var(--hairline); }
+.btn-secondary:hover:not(:disabled) { border-color: var(--mute); }
+.btn-ghost { background: transparent; color: var(--body); }
+.btn-ghost:hover:not(:disabled) { background: var(--hairline-soft); }
+.btn-sm { height: 32px; padding: 0 10px; border-radius: var(--r-sm); font-size: 13px; }
+.btn-block { width: 100%; }
+
+/* ---- inputs ---- */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-size: 13px; font-weight: 500; color: var(--ink);
+}
+.field .hint { font-size: 12px; color: var(--mute); }
+.input, .select, textarea.input {
+  height: 40px;
+  padding: 0 12px;
+  background: var(--elevated);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-sm);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
+}
+textarea.input { height: auto; padding: 10px 12px; resize: vertical; line-height: 20px; }
+.input::placeholder { color: var(--faint); }
+.input:focus, .select:focus, textarea.input:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.08);
+}
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%238f8f8f' stroke-width='1.2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 30px;
+  cursor: pointer;
+}
+
+/* ---- card ---- */
+.card {
+  background: var(--elevated);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 24px;
+}
+
+/* ---- chips / pills ---- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  background: var(--hairline-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--body);
+  white-space: nowrap;
+}
+.chip.chip-matched { background: var(--elevated); color: var(--ink); border-color: #cfe6d4; box-shadow: inset 0 0 0 1px rgba(35,121,79,0.08); }
+.chip.chip-remote { color: var(--link-deep); border-color: var(--link-soft); background: #f2f8ff; }
+.chip.chip-missing { color: var(--warning-deep); border-color: var(--warning-soft); background: #fffaf0; }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--mute);
+}
+
+/* ---- focus ring for keyboard users ---- */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---- scrollbars stay quiet ---- */
+* { scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
